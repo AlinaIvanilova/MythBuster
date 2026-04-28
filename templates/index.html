@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Кінь-Правдоруб 🐴</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <h1>🐴 Кінь-Правдоруб</h1>
+        <p class="subtitle">Розвінчую міфи про коней на основі фактів</p>
+        <div id="chat-box" class="chat-box">
+            {% for msg in history %}
+                <div class="message {{ msg.role }}">
+                    <strong>{{ 'Ви' if msg.role == 'user' else 'Кінь-Правдоруб' }}:</strong>
+                    <p>{{ msg.text }}</p>
+                </div>
+            {% endfor %}
+        </div>
+        <div id="loader" class="loader" style="display: none;">Кінь думає... 🐎</div>
+        <form id="chat-form">
+            <input type="text" id="query" name="query" placeholder="Запитайте щось про коней..." autocomplete="off" maxlength="1000">
+            <button type="submit">Запитати</button>
+            <button type="button" id="clear-btn">Очистити історію</button>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
