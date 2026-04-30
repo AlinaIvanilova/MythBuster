@@ -1,0 +1,28 @@
+# Віртуальні середовища
+.venv/
+.venv1/
+venv/
+env/
+
+# Змінні середовища
+.env
+
+# База даних Chroma (векторна база знань)
+chroma_db/
+
+# Кеші та тимчасові файли Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Файли IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Скомпільовані розширення
+*.so
